@@ -103,7 +103,50 @@ object InnerTubeXStream {
         }
     }
 
+    /**
+     * InnerTubeX first (SABR, best quality). YouTube now asks it for attestation (a PO token, which needs a browser),
+     * so when it fails, fall back to asking a few clients for plain stream URLs directly: those still work without a token.
+     */
     suspend fun resolve(videoId: String, requireM4a: Boolean = true, allowSabr: Boolean = true, skipClients: Set<String> = emptySet()): ResolvedStream {
+        return try {
+            resolveWithLibrary(videoId, requireM4a, allowSabr, skipClients)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            resolveDirect(videoId, requireM4a, skipClients) ?: throw e
+        }
+    }
+
+    /** Clients that currently hand out readable, token-free stream URLs, best first. */
+    private val directClients by lazy {
+        listOf(
+            "VISIONOS" to com.music.innertube.models.YouTubeClient.VISIONOS,
+            "ANDROID_VR" to com.music.innertube.models.YouTubeClient.ANDROID_VR_1_65_10,
+            "IOS" to com.music.innertube.models.YouTubeClient.IOS,
+        )
+    }
+
+    private suspend fun resolveDirect(videoId: String, requireM4a: Boolean, skipClients: Set<String>): ResolvedStream? {
+        if (YouTube.visitorData == null) YouTube.visitorData().onSuccess { YouTube.visitorData = it }
+        for ((name, client) in directClients) {
+            if (name in skipClients) continue
+            val data = YouTube.player(videoId, client = client).getOrNull()?.takeIf { it.playabilityStatus.status == "OK" }?.streamingData ?: continue
+            val audio = data.adaptiveFormats.filter { it.isAudio && it.isOriginal && it.url != null }
+            val pool = if (requireM4a) audio.filter { it.mimeType.startsWith("audio/mp4") } else audio
+            val best = pool.maxByOrNull { it.bitrate } ?: continue
+            if (verbose) println("[itx] direct: $name itag=${best.itag} ${best.mimeType} bitrate=${best.bitrate}")
+            return ResolvedStream(
+                url = best.url!!,
+                mimeType = best.mimeType,
+                bitrate = best.bitrate,
+                client = name,
+                headers = mapOf("User-Agent" to client.userAgent),
+            )
+        }
+        return null
+    }
+
+    private suspend fun resolveWithLibrary(videoId: String, requireM4a: Boolean, allowSabr: Boolean, skipClients: Set<String>): ResolvedStream {
         if (YouTube.visitorData == null) {
             YouTube.visitorData().onSuccess { YouTube.visitorData = it }
         }
