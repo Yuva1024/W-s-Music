@@ -3,12 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>W's MUSIC</title>
+<title>W's MUSIC · Free music player for Windows and Android</title>
+<meta name="description" content="W's MUSIC: free music player for Windows and Android. Millions of songs, lyrics, offline downloads, Discord status. No account needed.">
+<meta property="og:title" content="W's MUSIC">
+<meta property="og:description" content="Free music player for Windows and Android.">
+<meta property="og:image" content="https://yuva1024.github.io/W-s-Music/logo.png">
 <link rel="icon" href="logo.png">
-<meta http-equiv="refresh" content="0; url=https://github.com/Yuva1024/W-s-Music/releases/latest">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0b0b0c; color: #f2f2f2;
+  }
+  main { width: 100%; max-width: 440px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 16px 48px rgba(0,0,0,.6); }
+  h1 { font-size: 2.1rem; margin: 22px 0 6px; letter-spacing: .01em; }
+  .tag { color: #a8a8ad; margin: 0 0 6px; line-height: 1.45; }
+  .ver { color: #77777c; font-size: .85rem; margin: 0 0 28px; min-height: 1.2em; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px 18px; border-radius: 999px; font-size: 1.02rem; font-weight: 700;
+    text-decoration: none; margin-top: 12px; border: 1px solid #3a3a3f; color: #f2f2f2; background: transparent;
+  }
+  .btn.primary { background: #f2f2f2; color: #0b0b0c; border-color: #f2f2f2; }
+  .btn:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 3px; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .size { font-weight: 500; opacity: .6; font-size: .85rem; }
+  ul { text-align: left; color: #c9c9ce; line-height: 1.7; margin: 30px auto 0; padding-left: 1.2em; max-width: 340px; }
+  details { text-align: left; margin-top: 26px; color: #a8a8ad; font-size: .9rem; line-height: 1.5; }
+  summary { cursor: pointer; color: #d6d6da; }
+  .more { margin-top: 22px; font-size: .88rem; color: #8b8b90; }
+  .more a { color: #b9cdfa; }
+</style>
 </head>
-<body style="background:#0b0b0c;color:#f2f2f2;font-family:system-ui,sans-serif;text-align:center;padding:48px">
-<img src="logo.png" alt="" width="96" height="96" style="border-radius:20px">
-<p><a href="https://github.com/Yuva1024/W-s-Music/releases/latest" style="color:#8ab4ff">Download W's MUSIC</a></p>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="W's MUSIC logo">
+  <h1>W's MUSIC</h1>
+  <p class="tag">Free music player for Windows and Android.<br>No account, no ads.</p>
+  <p class="ver" id="ver"></p>
+
+  <div id="buttons">
+    <a id="win" class="btn" href="https://github.com/Yuva1024/W-s-Music/releases/latest/download/WsMusic-Setup.exe">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+      Download for Windows <span class="size" id="winSize"></span>
+    </a>
+    <a id="android" class="btn" href="https://github.com/Yuva1024/W-s-Music/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.87 3.22a11.4 11.4 0 0 0-9.4 0L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg>
+      Download for Android <span class="size" id="apkSize"></span>
+    </a>
+  </div>
+
+  <ul>
+    <li>Millions of songs, albums and artists</li>
+    <li>Lyrics, mixes made for you, offline downloads</li>
+    <li>Your phone and PC in sync over Wi-Fi</li>
+    <li>Shows what you're listening to on Discord</li>
+  </ul>
+
+  <details>
+    <summary>Windows says "Windows protected your PC"?</summary>
+    The installer isn't signed with a paid certificate yet, so SmartScreen warns about it. Click <b>More info</b>, then <b>Run anyway</b>. After that, W's MUSIC updates itself.
+  </details>
+  <details>
+    <summary>How do I install the Android app?</summary>
+    Open the downloaded <b>.apk</b> file. If Android asks, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>. Android 6 or newer. Updates come from inside the app.
+  </details>
+
+  <p class="more">
+    <a href="https://github.com/Yuva1024/W-s-Music/releases/latest/download/WsMusic-portable.zip">Portable version (no install)</a> ·
+    <a href="https://github.com/Yuva1024/W-s-Music/releases">All versions</a>
+  </p>
+</main>
+<script>
+(function () {
+  // Put the button for this device first.
+  if (/Android/i.test(navigator.userAgent)) {
+    var b = document.getElementById("buttons");
+    b.insertBefore(document.getElementById("android"), b.firstChild);
+    document.getElementById("android").classList.add("primary");
+  } else {
+    document.getElementById("win").classList.add("primary");
+  }
+  function mb(n) { return "(" + Math.round(n / 1048576) + " MB)"; }
+  // The APK's name has the version in it, so ask GitHub for the latest release's files.
+  fetch("https://api.github.com/repos/Yuva1024/W-s-Music/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      document.getElementById("ver").textContent = "Version " + String(rel.tag_name || "").replace(/^v/, "");
+      rel.assets.forEach(function (a) {
+        if (/\.apk$/i.test(a.name)) {
+          document.getElementById("android").href = a.browser_download_url;
+          document.getElementById("apkSize").textContent = mb(a.size);
+        } else if (a.name === "WsMusic-Setup.exe") {
+          document.getElementById("winSize").textContent = mb(a.size);
+        }
+      });
+    })
+    .catch(function () { /* the buttons still work: Windows downloads directly, Android opens the release page */ });
+})();
+</script>
 </body>
 </html>
