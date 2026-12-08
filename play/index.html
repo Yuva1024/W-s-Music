@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen in W's MUSIC</title>
+<meta name="description" content="Open this song in W's MUSIC, the free music player for Windows and Android.">
+<link rel="icon" href="../logo.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0b0b0c; color: #f2f2f2;
+  }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; color: #cfcfcf; margin-bottom: 28px; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .cover { width: 220px; height: 220px; border-radius: 14px; object-fit: cover; background: #1c1c1f; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+  h1 { font-size: 1.45rem; margin: 22px 0 4px; line-height: 1.25; overflow-wrap: anywhere; }
+  .artist { color: #a8a8ad; margin: 0 0 26px; overflow-wrap: anywhere; }
+  .btn {
+    display: block; width: 100%; padding: 14px 18px; border-radius: 999px; font-size: 1rem; font-weight: 700;
+    text-decoration: none; margin-top: 10px; border: 1px solid #3a3a3f; color: #f2f2f2; background: transparent;
+  }
+  .btn.primary { background: #f2f2f2; color: #0b0b0c; border-color: #f2f2f2; }
+  .btn:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 3px; }
+  .hint { color: #8b8b90; font-size: .86rem; margin-top: 18px; line-height: 1.45; }
+  .error { color: #ff9b9b; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="../logo.png" alt="">W's MUSIC</div>
+  <div id="song" hidden>
+    <img id="cover" class="cover" alt="">
+    <h1 id="title">A song from a friend</h1>
+    <p id="artist" class="artist"></p>
+    <a id="open" class="btn primary" href="#">Open in W's MUSIC</a>
+    <a id="download" class="btn" href="https://github.com/Yuva1024/W-s-Music/releases/latest">Download W's MUSIC (free)</a>
+    <a id="yt" class="btn" href="#">Play on YouTube Music</a>
+    <p class="hint">If your browser asks, allow it to open W's MUSIC.<br>Don't have it yet? Download it for Windows or Android, then press <b>Open in W's MUSIC</b> again.</p>
+  </div>
+  <p id="bad" class="error" hidden>This link doesn't point to a song.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get("v") || "";
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { document.getElementById("bad").hidden = false; return; }
+
+  var title = (q.get("t") || "").slice(0, 120);
+  var artist = (q.get("a") || "").slice(0, 120);
+  if (title) { document.getElementById("title").textContent = title; document.title = title + " · Listen in W's MUSIC"; }
+  if (artist) document.getElementById("artist").textContent = artist;
+  var cover = document.getElementById("cover");
+  cover.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  cover.onerror = function () { cover.src = "../logo.png"; };
+
+  var appLink = "wsmusic://play/" + id;
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  // On Android an intent link opens the app if it's installed and does nothing otherwise.
+  var openHref = isAndroid ? "intent://play/" + id + "#Intent;scheme=wsmusic;package=app.wsmusic;end" : appLink;
+  document.getElementById("open").href = openHref;
+  document.getElementById("yt").href = "https://music.youtube.com/watch?v=" + id;
+  document.getElementById("song").hidden = false;
+
+  // Try once on arrival; the button is there when the browser wants a click first.
+  setTimeout(function () { location.href = openHref; }, 300);
+})();
+</script>
+</body>
+</html>
